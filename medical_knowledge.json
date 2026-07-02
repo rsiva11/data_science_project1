@@ -1,0 +1,56 @@
+[
+    {
+        "id": "htn_diag_01",
+        "category": "Hypertension",
+        "title": "AHA Hypertension Classification & Diagnosis",
+        "content": "According to the American Heart Association (AHA) and American College of Cardiology (ACC), Hypertension is classified as: Normal (Systolic < 120 and Diastolic < 80 mmHg); Elevated (Systolic 120-129 and Diastolic < 80 mmHg); Stage 1 Hypertension (Systolic 130-139 or Diastolic 80-89 mmHg); Stage 2 Hypertension (Systolic >= 140 or Diastolic >= 90 mmHg). Hypertensive Crisis is defined as Systolic > 180 and/or Diastolic > 120 mmHg, requiring immediate medical evaluation."
+    },
+    {
+        "id": "htn_diet_02",
+        "category": "Hypertension",
+        "title": "DASH Diet for Blood Pressure Control",
+        "content": "The DASH (Dietary Approaches to Stop Hypertension) diet is clinically proven to lower blood pressure. It emphasizes high intake of potassium, magnesium, and calcium through fruits, vegetables, whole grains, poultry, fish, and nuts. A critical component is sodium restriction. Patients should limit sodium intake to less than 2,000 mg per day, with an optimal target of 1,500 mg per day to reduce systolic blood pressure by 5-11 mmHg."
+    },
+    {
+        "id": "htn_lifestyle_03",
+        "category": "Hypertension",
+        "title": "AHA Exercise Guidelines for Hypertension",
+        "content": "To prevent and manage high blood pressure, the American Heart Association recommends at least 150 minutes of moderate-intensity aerobic exercise (e.g., brisk walking, swimming, cycling) or 75 minutes of vigorous activity per week. This should be combined with muscle-strengthening resistance training at least 2 days per week. Physical activity lowers blood pressure by reducing vessel stiffness and sympathetic nervous system activity."
+    },
+    {
+        "id": "db_diag_01",
+        "category": "Diabetes",
+        "title": "ADA Diabetes Diagnostic Criteria & Ranges",
+        "content": "The American Diabetes Association (ADA) defines fasting plasma glucose (FPG) diagnostic ranges as: Normal fasting glucose is less than 100 mg/dL (5.6 mmol/L); Prediabetes (Impaired Fasting Glucose) is 100 to 125 mg/dL (5.6 to 6.9 mmol/L); Diabetes Mellitus is diagnosed at fasting glucose levels of 126 mg/dL (7.0 mmol/L) or higher. Alternatively, a Glycated Hemoglobin (HbA1c) test can diagnose diabetes: Normal is < 5.7%; Prediabetes is 5.7% to 6.4%; Diabetes is >= 6.5%."
+    },
+    {
+        "id": "db_diet_02",
+        "category": "Diabetes",
+        "title": "ADA Medical Nutrition Therapy for Diabetes",
+        "content": "The American Diabetes Association recommends Medical Nutrition Therapy (MNT) focused on glycemic control. Key strategies include carbohydrate counting, reducing intake of simple sugars, processed grains, and sweetened beverages, and replacing them with high-fiber complex carbohydrates (whole grains, beans, non-starchy vegetables). High-fiber diets (>25g/day for women, >38g/day for men) slow carbohydrate digestion and prevent blood sugar spikes."
+    },
+    {
+        "id": "db_mgmt_03",
+        "category": "Diabetes",
+        "title": "Insulin Resistance and Exercise Physiology",
+        "content": "Insulin resistance occurs when muscle, fat, and liver cells do not respond properly to insulin and cannot easily absorb glucose from the blood. Exercise plays a key role because skeletal muscle contraction triggers glucose uptake via GLUT4 translocation independently of insulin. Regular aerobic exercise combined with progressive resistance training is highly recommended to improve insulin sensitivity and HbA1c values."
+    },
+    {
+        "id": "hd_risk_01",
+        "category": "Heart Disease",
+        "title": "ASCVD Risk Factors & Lipids Targets",
+        "content": "Atherosclerotic Cardiovascular Disease (ASCVD) risk is determined by multiple factor inputs: advancing age, male gender, elevated Systolic Blood Pressure, high serum Cholesterol (specifically LDL-C), active tobacco smoking, and diabetes or hypertension comorbidities. The ACC/AHA guidelines recommend keeping LDL Cholesterol below 100 mg/dL for low-risk individuals, and below 70 mg/dL (or even 55 mg/dL) for patients with established cardiovascular disease or high risk."
+    },
+    {
+        "id": "hd_smoke_02",
+        "category": "Heart Disease",
+        "title": "Pathophysiology of Smoking and Atherosclerosis",
+        "content": "Cigarette smoking accelerates coronary heart disease by inducing endothelial dysfunction, increasing arterial wall inflammation, and oxidizing low-density lipoprotein (LDL) cholesterol. Nicotine increases heart rate and blood pressure, placing hemodynamic stress on arteries. Carbon monoxide reduces oxygen delivery. Quitting smoking drops the risk of coronary heart disease by 50% within 1 year, and by 15 years, the risk approaches that of a lifetime non-smoker."
+    },
+    {
+        "id": "hd_warning_03",
+        "category": "Heart Disease",
+        "title": "Heart Attack Symptoms & Emergency Protocol",
+        "content": "Coronary artery blockages can lead to Myocardial Infarction (heart attack). Warning signs include: discomfort or pressure in the center of the chest lasting more than a few minutes; pain radiating to the left arm, neck, jaw, back, or stomach; shortness of breath; cold sweat; lightheadedness. In the presence of these emergency signals, patients must bypass all virtual portals and immediately contact emergency services (911, 112) for thrombolytic or angioplasty intervention."
+    }
+]

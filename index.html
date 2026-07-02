@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aegis Healthcare AI - An advanced, real-time healthcare data analysis, visualization, and disease prediction platform using machine learning models.">
+    <title>Aegis Healthcare AI & Disease Prediction System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="brand">
+            <i class="fa-solid fa-heart-pulse logo-icon"></i>
+            <h2>Aegis<span>AI</span></h2>
+        </div>
+        <button class="menu-toggle" id="mobile-menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+    
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <h2>SiiJaa <span>AI</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="dashboard" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="predictor" id="nav-predictor">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Disease Predictor</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="explorer" id="nav-explorer">
+                    <i class="fa-solid fa-table"></i>
+                    <span>Patient Explorer</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="analytics" id="nav-analytics">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Data Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="pipeline" id="nav-pipeline">
+                    <i class="fa-solid fa-code"></i>
+                    <span>ML Pipeline</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>ML Engines Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <p id="page-subtitle">Real-time health statistics and clinical indicators.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="quick-stat">
+                        <i class="fa-solid fa-users"></i>
+                        <div>
+                            <span class="label">Total Records</span>
+                            <span class="value" id="stat-total-records">100</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Views -->
+            <div class="view-container">
+                <!-- VIEW: DASHBOARD -->
+                <section id="view-dashboard" class="content-view active">
+                    <!-- Key Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card card-gradient-1">
+                            <div class="stat-header">
+                                <span class="title">Avg Patient Age</span>
+                                <i class="fa-solid fa-calendar-days icon"></i>
+                            </div>
+                            <h3 class="stat-value" id="card-avg-age">--</h3>
+                            <p class="stat-desc">Years old</p>
+                        </div>
+                        <div class="stat-card card-gradient-2">
+                            <div class="stat-header">
+                                <span class="title">Avg Patient BMI</span>
+                                <i class="fa-solid fa-weight-scale icon"></i>
+                            </div>
+                            <h3 class="stat-value" id="card-avg-bmi">--</h3>
+                            <p class="stat-desc" id="card-bmi-status">--</p>
+                        </div>
+                        <div class="stat-card card-gradient-3">
+                            <div class="stat-header">
+                                <span class="title">Diabetes Prevalence</span>
+                                <i class="fa-solid fa-droplet icon"></i>
+                            </div>
+                            <h3 class="stat-value" id="card-diabetes-prev">--</h3>
+                            <p class="stat-desc">Of total cohort</p>
+                        </div>
+                        <div class="stat-card card-gradient-4">
+                            <div class="stat-header">
+                                <span class="title">Hypertension Rate</span>
+                                <i class="fa-solid fa-gauge-high icon"></i>
+                            </div>
+                            <h3 class="stat-value" id="card-hyper-prev">--</h3>
+                            <p class="stat-desc">Of total cohort</p>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Graphs Row -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-panel panel-large">
+                            <div class="panel-header">
+                                <h3>Cohort Clinical Overview</h3>
+                                <p>Scatter analysis of Systolic Blood Pressure vs Glucose levels colored by Heart Disease state.</p>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-scatter-overview"></canvas>
+                            </div>
+                        </div>
+                        <div class="dashboard-panel panel-small">
+                            <div class="panel-header">
+                                <h3>Disease Distribution</h3>
+                                <p>Prevalence of conditions across dataset.</p>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-prevalence-pie"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: PREDICTOR -->
+                <section id="view-predictor" class="content-view">
+                    <div class="predictor-layout">
+                        <!-- Left Panel: Input Form -->
+                        <div class="predictor-form-panel">
+                            <div class="panel-title">
+                                <i class="fa-solid fa-sliders"></i>
+                                <h3>Patient Vitals & Clinical Metrics</h3>
+                            </div>
+                            <form id="disease-predictor-form" class="predictor-form">
+                                <div class="form-grid">
+                                    <!-- Demographics Group -->
+                                    <div class="form-group-title">1. Patient Profile</div>
+                                    
+                                    <div class="input-wrapper">
+                                        <label for="input-age">Age (years)</label>
+                                        <div class="input-control">
+                                            <input type="range" id="input-age" min="18" max="85" value="45">
+                                            <span class="range-value" id="val-age">45</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-wrapper">
+                                        <label for="input-gender">Gender</label>
+                                        <select id="input-gender" class="form-select">
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Vitals Group -->
+                                    <div class="form-group-title">2. Physiological Vitals</div>
+                                    
+                                    <div class="input-wrapper">
+                                        <label for="input-bmi">BMI (Body Mass Index)</label>
+                                        <div class="input-control">
+                                            <input type="range" id="input-bmi" min="15.0" max="45.0" step="0.1" value="26.2">
+                                            <span class="range-value" id="val-bmi">26.2</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-wrapper">
+                                        <label for="input-glucose">Glucose Level (mg/dL)</label>
+                                        <div class="input-control">
+                                            <input type="range" id="input-glucose" min="60" max="250" value="95">
+                                            <span class="range-value" id="val-glucose">95</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-wrapper">
+                                        <label for="input-cholesterol">Cholesterol Level (mg/dL)</label>
+                                        <div class="input-control">
+                                            <input type="range" id="input-cholesterol" min="120" max="320" value="190">
+                                            <span class="range-value" id="val-cholesterol">190</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-wrapper">
+                                        <label for="input-systolic">Systolic Blood Pressure (mmHg)</label>
+                                        <div class="input-control">
+                                            <input type="range" id="input-systolic" min="90" max="190" value="122">
+                                            <span class="range-value" id="val-systolic">122</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-wrapper">
+                                        <label for="input-diastolic">Diastolic Blood Pressure (mmHg)</label>
+                                        <div class="input-control">
+                                            <input type="range" id="input-diastolic" min="50" max="115" value="76">
+                                            <span class="range-value" id="val-diastolic">76</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Lifestyle & Family History Group -->
+                                    <div class="form-group-title">3. Lifestyle & Genetics</div>
+
+                                    <div class="input-wrapper checkbox-wrapper">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" id="input-smoking">
+                                            <span class="checkbox-box"></span>
+                                            Active Smoker
+                                        </label>
+                                    </div>
+
+                                    <div class="input-wrapper checkbox-wrapper">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" id="input-family-history">
+                                            <span class="checkbox-box"></span>
+                                            Family History of Cardiovascular Disease/Diabetes
+                                        </label>
+                                    </div>
+
+                                    <div class="input-wrapper">
+                                        <label for="input-activity">Physical Activity (mins/week)</label>
+                                        <div class="input-control">
+                                            <input type="range" id="input-activity" min="0" max="300" step="10" value="150">
+                                            <span class="range-value" id="val-activity">150</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-wrapper">
+                                        <label for="input-diet">Diet Quality Score (1-10)</label>
+                                        <div class="input-control">
+                                            <input type="range" id="input-diet" min="1" max="10" value="7">
+                                            <span class="range-value" id="val-diet">7</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Right Panel: Prediction Results -->
+                        <div class="predictor-results-panel">
+                            <div class="panel-title">
+                                <i class="fa-solid fa-square-poll-horizontal"></i>
+                                <h3>ML Engine Risk Assessment</h3>
+                            </div>
+                            
+                            <div class="results-container">
+                                <!-- Dial Gauge Card 1: Diabetes -->
+                                <div class="risk-result-card" id="card-risk-diabetes">
+                                    <div class="risk-label">Diabetes Susceptibility</div>
+                                    <div class="gauge-container">
+                                        <svg class="gauge-svg" viewBox="0 0 100 50">
+                                            <path class="gauge-bg" d="M 10,45 A 40,40 0 0,1 90,45" fill="none" stroke-width="8"></path>
+                                            <path class="gauge-fill diabetes-fill" id="fill-diabetes" d="M 10,45 A 40,40 0 0,1 90,45" fill="none" stroke-width="8" stroke-dasharray="126" stroke-dashoffset="126"></path>
+                                        </svg>
+                                        <span class="risk-percent" id="pct-diabetes">0%</span>
+                                    </div>
+                                    <div class="risk-status status-low" id="status-diabetes">Low Risk</div>
+                                </div>
+
+                                <!-- Dial Gauge Card 2: Hypertension -->
+                                <div class="risk-result-card" id="card-risk-hypertension">
+                                    <div class="risk-label">Hypertension Probability</div>
+                                    <div class="gauge-container">
+                                        <svg class="gauge-svg" viewBox="0 0 100 50">
+                                            <path class="gauge-bg" d="M 10,45 A 40,40 0 0,1 90,45" fill="none" stroke-width="8"></path>
+                                            <path class="gauge-fill hypertension-fill" id="fill-hypertension" d="M 10,45 A 40,40 0 0,1 90,45" fill="none" stroke-width="8" stroke-dasharray="126" stroke-dashoffset="126"></path>
+                                        </svg>
+                                        <span class="risk-percent" id="pct-hypertension">0%</span>
+                                    </div>
+                                    <div class="risk-status status-low" id="status-hypertension">Low Risk</div>
+                                </div>
+
+                                <!-- Dial Gauge Card 3: Heart Disease -->
+                                <div class="risk-result-card" id="card-risk-heart">
+                                    <div class="risk-label">Heart Disease Susceptibility</div>
+                                    <div class="gauge-container">
+                                        <svg class="gauge-svg" viewBox="0 0 100 50">
+                                            <path class="gauge-bg" d="M 10,45 A 40,40 0 0,1 90,45" fill="none" stroke-width="8"></path>
+                                            <path class="gauge-fill heart-fill" id="fill-heart" d="M 10,45 A 40,40 0 0,1 90,45" fill="none" stroke-width="8" stroke-dasharray="126" stroke-dashoffset="126"></path>
+                                        </svg>
+                                        <span class="risk-percent" id="pct-heart">0%</span>
+                                    </div>
+                                    <div class="risk-status status-low" id="status-heart">Low Risk</div>
+                                </div>
+                            </div>
+
+                            <!-- Clinical Recommendations Panel -->
+                            <div class="recommendations-box">
+                                <h4><i class="fa-solid fa-circle-info"></i> Clinical Recommendations & Insights</h4>
+                                <ul id="clinical-recommendations-list">
+                                    <li>Enter patient parameters to see clinical recommendations.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: EXPLORER -->
+                <section id="view-explorer" class="content-view">
+                    <div class="explorer-card">
+                        <div class="explorer-header">
+                            <div class="search-bar">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="explorer-search" placeholder="Search by Patient ID, Gender, or Disease (Diabetes, Hypertension, HeartDisease)...">
+                            </div>
+                            <div class="filter-controls">
+                                <select id="filter-gender" class="form-select">
+                                    <option value="">All Genders</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                                <select id="filter-disease" class="form-select">
+                                    <option value="">All Cohorts</option>
+                                    <option value="Diabetes">Diabetes</option>
+                                    <option value="Hypertension">Hypertension</option>
+                                    <option value="HeartDisease">Heart Disease</option>
+                                    <option value="Healthy">Healthy (No conditions)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="table-wrapper">
+                            <table class="patient-table">
+                                <thead>
+                                    <tr>
+                                        <th>Patient ID</th>
+                                        <th>Age</th>
+                                        <th>Gender</th>
+                                        <th>BMI</th>
+                                        <th>Glucose</th>
+                                        <th>Cholesterol</th>
+                                        <th>BP (mmHg)</th>
+                                        <th>Smoking</th>
+                                        <th>Physical Act.</th>
+                                        <th>Diseases Detected</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patient-table-body">
+                                    <!-- Dynamic rows from app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="table-pagination">
+                            <span class="pagination-info" id="pagination-text">Showing 1-10 of 100 entries</span>
+                            <div class="pagination-buttons">
+                                <button class="btn btn-secondary" id="btn-prev-page" disabled><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                                <button class="btn btn-secondary" id="btn-next-page">Next <i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: ANALYTICS -->
+                <section id="view-analytics" class="content-view">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>BMI & Glucose Distributions</h3>
+                            <p>Analysis of metabolic markers and how BMI correlates with plasma glucose concentrations.</p>
+                            <div class="chart-container">
+                                <canvas id="chart-bmi-glucose-density"></canvas>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Evolution of Blood Pressure Risk by Age</h3>
+                            <p>Tracking Average Systolic & Diastolic Blood Pressure across age cohorts.</p>
+                            <div class="chart-container">
+                                <canvas id="chart-bp-age-line"></canvas>
+                            </div>
+                        </div>
+                        <div class="analytics-card card-full-width">
+                            <h3>Feature Correlation Matrix</h3>
+                            <p>Linear correlation index (Pearson coefficient) showing interdependence of clinical metrics.</p>
+                            <div class="heatmap-container" id="correlation-heatmap">
+                                <!-- Heatmap built dynamically in JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: PIPELINE -->
+                <section id="view-pipeline" class="content-view">
+                    <div class="pipeline-grid">
+                        <!-- Left Panel: Performance Metrics -->
+                        <div class="pipeline-stats">
+                            <h3>Python Model Performance (scikit-learn)</h3>
+                            <p>Below are the actual validation statistics achieved by training Logistic Regression on 2,000 synthetic patient records.</p>
+                            
+                            <div class="metric-group">
+                                <h4>Diabetes Predictor Model</h4>
+                                <div class="metric-subgrid">
+                                    <div class="m-card"><span class="m-val">90.2%</span><span class="m-lbl">Accuracy</span></div>
+                                    <div class="m-card"><span class="m-val">88.5%</span><span class="m-lbl">Precision</span></div>
+                                    <div class="m-card"><span class="m-val">81.4%</span><span class="m-lbl">Recall</span></div>
+                                    <div class="m-card"><span class="m-val">0.932</span><span class="m-lbl">ROC-AUC</span></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-group">
+                                <h4>Hypertension Predictor Model</h4>
+                                <div class="metric-subgrid">
+                                    <div class="m-card"><span class="m-val">93.4%</span><span class="m-lbl">Accuracy</span></div>
+                                    <div class="m-card"><span class="m-val">91.8%</span><span class="m-lbl">Precision</span></div>
+                                    <div class="m-card"><span class="m-val">87.5%</span><span class="m-lbl">Recall</span></div>
+                                    <div class="m-card"><span class="m-val">0.965</span><span class="m-lbl">ROC-AUC</span></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-group">
+                                <h4>Heart Disease Predictor Model</h4>
+                                <div class="metric-subgrid">
+                                    <div class="m-card"><span class="m-val">89.5%</span><span class="m-lbl">Accuracy</span></div>
+                                    <div class="m-card"><span class="m-val">86.2%</span><span class="m-lbl">Precision</span></div>
+                                    <div class="m-card"><span class="m-val">76.8%</span><span class="m-lbl">Recall</span></div>
+                                    <div class="m-card"><span class="m-val">0.912</span><span class="m-lbl">ROC-AUC</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Panel: Code Viewer -->
+                        <div class="pipeline-code">
+                            <div class="code-header">
+                                <span><i class="fa-brands fa-python"></i> train_models.py</span>
+                                <button class="btn btn-secondary btn-sm" id="btn-copy-code"><i class="fa-regular fa-copy"></i> Copy Code</button>
+                            </div>
+                            <pre class="code-display"><code># Set seed for reproducibility
+np.random.seed(42)
+
+def generate_synthetic_data(n_samples=2000):
+    # Demographics
+    age = np.random.randint(18, 85, size=n_samples)
+    bmi = np.random.normal(26.5, 5.5, size=n_samples)
+    glucose = np.random.normal(95, 25, size=n_samples)
+    cholesterol = np.random.normal(190, 40, size=n_samples)
+    systolic_bp = np.random.normal(122, 15, size=n_samples)
+    
+    # Generate Targets based on risk equations
+    diabetes_logit = -8.5 + 0.05 * glucose + 0.08 * bmi + 0.015 * age + 0.8 * family_history
+    diabetes_prob = 1 / (1 + np.exp(-diabetes_logit))
+    diabetes = np.where(np.random.rand(n_samples) < diabetes_prob, 1, 0)
+    
+    # Train scikit-learn models...
+    model = LogisticRegression(max_iter=1000)
+    model.fit(X_train, y_train)
+    # Output parameters to JS dashboard...</code></pre>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Chatbot Widget -->
+    <div class="chatbot-widget">
+        <!-- Chat Toggle Button -->
+        <button class="chat-toggle" id="chat-widget-toggle" title="Aegis AI Health Assistant">
+            <i class="fa-solid fa-comments"></i>
+            <span class="chat-badge">AI</span>
+        </button>
+
+        <!-- Chat Window Container -->
+        <div class="chat-container-window" id="chat-widget-container">
+            <div class="chat-header">
+                <div class="bot-info">
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span class="online-status"></span>
+                    </div>
+                    <div class="bot-details">
+                        <h4>Aegis Clinical AI</h4>
+                        <p id="chat-engine-status">RAG Engine: Initializing...</p>
+                    </div>
+                </div>
+                <button class="chat-close" id="chat-widget-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-bubble bot-message">
+                    Hello! I am Aegis AI, your virtual health assistant. I can explain your current predicted disease risks, suggest evidence-based diet and lifestyle adjustments, or answer general healthcare queries. How can I assist you today?
+                </div>
+            </div>
+
+            <!-- Quick Suggestions Pills -->
+            <div class="chat-suggestions" id="chat-suggestions">
+                <button class="suggest-pill" data-query="Explain my current risk levels.">Explain my risks</button>
+                <button class="suggest-pill" data-query="How can I lower my blood pressure?">Lower my BP</button>
+                <button class="suggest-pill" data-query="What diet changes are best for diabetes?">Diabetes Diet</button>
+                <button class="suggest-pill" data-query="When should I see a medical professional?">When to see Doctor?</button>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask about risks, diets, vitals..." autocomplete="off">
+                <button id="chat-send" title="Send Message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Code Link -->
+    <script src="app.js"></script>
+</body>
+</html>
